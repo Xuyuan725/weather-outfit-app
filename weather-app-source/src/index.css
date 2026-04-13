@@ -1,0 +1,85 @@
+@import "tw-animate-css";
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: oklch(0.98 0.005 220);
+  --color-foreground: oklch(0.15 0.02 240);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.15 0.02 240);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.15 0.02 240);
+  --color-primary: oklch(0.52 0.18 240);
+  --color-primary-foreground: oklch(0.98 0.005 220);
+  --color-secondary: oklch(0.94 0.03 220);
+  --color-secondary-foreground: oklch(0.25 0.05 240);
+  --color-muted: oklch(0.95 0.01 220);
+  --color-muted-foreground: oklch(0.5 0.03 240);
+  --color-accent: oklch(0.88 0.08 200);
+  --color-accent-foreground: oklch(0.2 0.06 240);
+  --color-destructive: oklch(0.55 0.22 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  --color-border: oklch(0.88 0.02 220);
+  --color-input: oklch(0.88 0.02 220);
+  --color-ring: oklch(0.52 0.18 240);
+  --color-sky-start: oklch(0.62 0.16 230);
+  --color-sky-end: oklch(0.78 0.1 210);
+  --color-warm-amber: oklch(0.78 0.15 70);
+  --color-rain-blue: oklch(0.45 0.14 250);
+  --color-snow-white: oklch(0.96 0.02 220);
+  --radius: 0.75rem;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .weather-gradient-sunny {
+    background: linear-gradient(135deg, oklch(0.72 0.16 55) 0%, oklch(0.62 0.16 230) 100%);
+  }
+  .weather-gradient-cloudy {
+    background: linear-gradient(135deg, oklch(0.65 0.04 240) 0%, oklch(0.78 0.03 220) 100%);
+  }
+  .weather-gradient-rainy {
+    background: linear-gradient(135deg, oklch(0.38 0.12 250) 0%, oklch(0.52 0.1 240) 100%);
+  }
+  .weather-gradient-snowy {
+    background: linear-gradient(135deg, oklch(0.75 0.05 220) 0%, oklch(0.88 0.03 210) 100%);
+  }
+  .weather-gradient-windy {
+    background: linear-gradient(135deg, oklch(0.55 0.08 200) 0%, oklch(0.7 0.06 220) 100%);
+  }
+  .weather-gradient-foggy {
+    background: linear-gradient(135deg, oklch(0.6 0.03 230) 0%, oklch(0.75 0.02 220) 100%);
+  }
+  .weather-gradient-thunderstorm {
+    background: linear-gradient(135deg, oklch(0.25 0.08 260) 0%, oklch(0.4 0.1 250) 100%);
+  }
+  .weather-gradient-default {
+    background: linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.68 0.12 210) 100%);
+  }
+  .glass-card {
+    background: oklch(1 0 0 / 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.25);
+  }
+  .glass-card-dark {
+    background: oklch(0 0 0 / 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.1);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
